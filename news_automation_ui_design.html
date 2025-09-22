@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Automation Dashboard - Figma Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Dashboard Grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* RSS Sources Card */
+        .rss-sources .card-icon {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+
+        .source-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .source-name {
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .source-status {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        /* Keywords Card */
+        .keywords .card-icon {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .keyword-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .keyword-tag {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Processing Status Card */
+        .processing .card-icon {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6, #7c3aed);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 0.75rem;
+        }
+
+        .status-dot.completed {
+            background: #10b981;
+        }
+
+        .status-dot.processing {
+            background: #f59e0b;
+        }
+
+        .status-dot.pending {
+            background: #d1d5db;
+        }
+
+        /* Articles Grid */
+        .articles-section {
+            margin-top: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.75rem;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .article-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 1rem;
+        }
+
+        .article-source {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-bottom: 0.25rem;
+        }
+
+        .article-title {
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-summary {
+            color: #64748b;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .article-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 2rem;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .control-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-large {
+                width: 100%;
+            }
+        }
+
+        /* Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .processing .status-dot.processing {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>📰 News Automation Dashboard</h1>
+        <p>Automated news aggregation, summarization, and content generation</p>
+    </div>
+
+    <div class="container">
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Articles Processed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <div class="stat-label">RSS Sources</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Keywords Monitored</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <h3 style="margin-bottom: 1.5rem; color: #1e293b;">Control Panel</h3>
+            <div class="control-buttons">
+                <button class="btn btn-large btn-success">🚀 Start Processing</button>
+                <button class="btn btn-large btn-warning">⏸️ Pause</button>
+                <button class="btn btn-large btn-danger">🛑 Stop</button>
+                <button class="btn btn-large btn-secondary">⚙️ Settings</button>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard">
+            <!-- RSS Sources Card -->
+            <div class="card rss-sources">
+                <div class="card-header">
+                    <div class="card-icon">📡</div>
+                    <div class="card-title">RSS Sources</div>
+                </div>
+                <div class="source-item">
+                    <div class="source-name">BBC World</div>
+                    <div class="source-status"></div>
+                </div>
+                <div class="source-item">
+                    <div class="source-name">Reuters World</div>
+                    <div class="source-status"></div>
+                </div>
+                <div class="source-item">
+                    <div class="source-name">Al Jazeera</div>
+                    <div class="source-status"></div>
+                </div>
+                <div class="source-item">
+                    <div class="source-name">AP News</div>
+                    <div class="source-status"></div>
+                </div>
+            </div>
+
+            <!-- Keywords Card -->
+            <div class="card keywords">
+                <div class="card-header">
+                    <div class="card-icon">🏷️</div>
+                    <div class="card-title">Keywords Filter</div>
+                </div>
+                <div class="keyword-tags">
+                    <span class="keyword-tag">war</span>
+                    <span class="keyword-tag">tension</span>
+                    <span class="keyword-tag">protest</span>
+                    <span class="keyword-tag">riot</span>
+                    <span class="keyword-tag">unrest</span>
+                    <span class="keyword-tag">clashes</span>
+                </div>
+            </div>
+
+            <!-- Processing Status Card -->
+            <div class="card processing">
+                <div class="card-header">
+                    <div class="card-icon">⚙️</div>
+                    <div class="card-title">Processing Status</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot completed"></div>
+                    <span>RSS Fetching</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot completed"></div>
+                    <span>Content Filtering</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot processing"></div>
+                    <span>AI Summarization</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot pending"></div>
+                    <span>Image Processing</span>
+                </div>
+            </div>
+
+            <!-- Settings Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2); color: white;">⚙️</div>
+                    <div class="card-title">Settings</div>
+                </div>
+                <div style="color: #64748b; font-size: 0.875rem;">
+                    <p>• Auto-refresh: Every 30 minutes</p>
+                    <p>• Max articles: 5</p>
+                    <p>• Languages: EN → VI</p>
+                    <p>• Output: TikTok format</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Articles Section -->
+        <div class="articles-section">
+            <div class="section-title">
+                <div class="section-icon">📰</div>
+                Processed Articles
+            </div>
+            
+            <div class="articles-grid">
+                <!-- Article 1 -->
+                <div class="article-card">
+                    <div class="article-image">
+                        <div class="article-overlay">
+                            <div class="article-source">BBC World • 2 hours ago</div>
+                            <div class="article-title">Ukraine Conflict: Latest Developments</div>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <div class="article-summary">
+                            <strong>English:</strong> Recent developments in the ongoing conflict show significant changes in the region...
+                        </div>
+                        <div class="article-summary">
+                            <strong>Tiếng Việt:</strong> Những diễn biến gần đây trong cuộc xung đột đang diễn ra cho thấy những thay đổi đáng kể...
+                        </div>
+                        <div class="article-actions">
+                            <a href="#" class="btn btn-primary">View Full Article</a>
+                            <a href="#" class="btn btn-secondary">Download Image</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="article-card">
+                    <div class="article-image">
+                        <div class="article-overlay">
+                            <div class="article-source">Reuters • 4 hours ago</div>
+                            <div class="article-title">Middle East Tensions Escalate</div>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <div class="article-summary">
+                            <strong>English:</strong> Rising tensions in the Middle East region have reached new levels...
+                        </div>
+                        <div class="article-summary">
+                            <strong>Tiếng Việt:</strong> Căng thẳng gia tăng ở khu vực Trung Đông đã đạt đến mức độ mới...
+                        </div>
+                        <div class="article-actions">
+                            <a href="#" class="btn btn-primary">View Full Article</a>
+                            <a href="#" class="btn btn-secondary">Download Image</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="article-card">
+                    <div class="article-image">
+                        <div class="article-overlay">
+                            <div class="article-source">Al Jazeera • 6 hours ago</div>
+                            <div class="article-title">Global Protests Continue</div>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <div class="article-summary">
+                            <strong>English:</strong> Protests across multiple countries continue to demand political change...
+                        </div>
+                        <div class="article-summary">
+                            <strong>Tiếng Việt:</strong> Các cuộc biểu tình trên nhiều quốc gia tiếp tục yêu cầu thay đổi chính trị...
+                        </div>
+                        <div class="article-actions">
+                            <a href="#" class="btn btn-primary">View Full Article</a>
+                            <a href="#" class="btn btn-secondary">Download Image</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article 4 -->
+                <div class="article-card">
+                    <div class="article-image">
+                        <div class="article-overlay">
+                            <div class="article-source">AP News • 8 hours ago</div>
+                            <div class="article-title">Economic Unrest Spreads</div>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <div class="article-summary">
+                            <strong>English:</strong> Economic instability continues to cause unrest in various regions...
+                        </div>
+                        <div class="article-summary">
+                            <strong>Tiếng Việt:</strong> Bất ổn kinh tế tiếp tục gây ra tình trạng bất ổn ở các khu vực khác nhau...
+                        </div>
+                        <div class="article-actions">
+                            <a href="#" class="btn btn-primary">View Full Article</a>
+                            <a href="#" class="btn btn-secondary">Download Image</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article 5 -->
+                <div class="article-card">
+                    <div class="article-image">
+                        <div class="article-overlay">
+                            <div class="article-source">BBC World • 10 hours ago</div>
+                            <div class="article-title">Diplomatic Clashes Intensify</div>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <div class="article-summary">
+                            <strong>English:</strong> Diplomatic tensions between major powers have reached critical levels...
+                        </div>
+                        <div class="article-summary">
+                            <strong>Tiếng Việt:</strong> Căng thẳng ngoại giao giữa các cường quốc lớn đã đạt đến mức độ quan trọng...
+                        </div>
+                        <div class="article-actions">
+                            <a href="#" class="btn btn-primary">View Full Article</a>
+                            <a href="#" class="btn btn-secondary">Download Image</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulate real-time updates
+        function updateProgress() {
+            const progressFill = document.querySelector('.progress-fill');
+            const currentWidth = parseInt(progressFill.style.width) || 0;
+            if (currentWidth < 100) {
+                progressFill.style.width = (currentWidth + 5) + '%';
+            }
+        }
+
+        // Update progress every 2 seconds
+        setInterval(updateProgress, 2000);
+
+        // Add click handlers for buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Add button click animation
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        // Simulate article card interactions
+        document.querySelectorAll('.article-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>

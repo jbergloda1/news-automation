@@ -1,0 +1,86 @@
+[
+  {
+    "name": "BBC World",
+    "url": "http://feeds.bbci.co.uk/news/world/rss.xml",
+    "description": "BBC World News RSS Feed",
+    "keywords": [
+      "war",
+      "tension",
+      "protest",
+      "riot",
+      "unrest",
+      "clashes"
+    ],
+    "exclude_words": [
+      "key events",
+      "roundup",
+      "top stories",
+      "live updates"
+    ],
+    "max_articles": 5,
+    "enabled": true
+  },
+  {
+    "name": "Reuters World",
+    "url": "https://www.reuters.com/world/rss",
+    "description": "Reuters World News RSS Feed",
+    "keywords": [
+      "war",
+      "tension",
+      "protest",
+      "riot",
+      "unrest",
+      "clashes"
+    ],
+    "exclude_words": [
+      "key events",
+      "roundup",
+      "top stories",
+      "live updates"
+    ],
+    "max_articles": 5,
+    "enabled": true
+  },
+  {
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "description": "Al Jazeera News RSS Feed",
+    "keywords": [
+      "war",
+      "tension",
+      "protest",
+      "riot",
+      "unrest",
+      "clashes"
+    ],
+    "exclude_words": [
+      "key events",
+      "roundup",
+      "top stories",
+      "live updates"
+    ],
+    "max_articles": 5,
+    "enabled": true
+  },
+  {
+    "name": "AP News",
+    "url": "https://apnews.com/hub/world-news?outputType=rss",
+    "description": "Associated Press World News RSS Feed",
+    "keywords": [
+      "war",
+      "tension",
+      "protest",
+      "riot",
+      "unrest",
+      "clashes"
+    ],
+    "exclude_words": [
+      "key events",
+      "roundup",
+      "top stories",
+      "live updates"
+    ],
+    "max_articles": 5,
+    "enabled": true
+  }
+]

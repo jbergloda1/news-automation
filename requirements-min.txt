@@ -1,0 +1,35 @@
+# Minimal Production Requirements
+# Install with: pip install -r requirements-min.txt
+
+# Core Framework (minimal versions for production)
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Database (essential only)
+sqlalchemy>=2.0.0
+alembic>=1.10.0
+asyncpg>=0.28.0
+
+# News Processing (core functionality)
+feedparser>=6.0.0
+requests>=2.28.0
+beautifulsoup4>=4.11.0
+lxml>=4.9.0
+
+# AI/ML (minimal for basic functionality)
+transformers>=4.30.0
+torch>=2.0.0
+
+# Image Processing (basic)
+Pillow>=9.0.0
+
+# Utilities (essential)
+python-multipart>=0.0.5
+httpx>=0.24.0
+aiofiles>=23.0.0
+python-dotenv>=1.0.0
+
+# Logging (minimal)
+structlog>=23.0.0
